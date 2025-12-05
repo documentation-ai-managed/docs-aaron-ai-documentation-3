@@ -1,0 +1,328 @@
+---
+title: Webhooks
+description: Set up and manage webhooks for real-time notifications and automation
+---
+
+## Webhooks Overview
+
+Webhooks in Aaron AI allow you to receive real-time notifications about events in your documentation projects. This enables you to build automated workflows, integrate with external systems, and stay updated on important changes.
+
+<Callout kind="info">
+  Webhooks deliver event data immediately as it happens, providing faster response times compared to polling APIs.
+</Callout>
+
+## Supported Events
+
+Aaron AI supports a comprehensive set of webhook events to cover all aspects of documentation management.
+
+<Columns cols={2}>
+  <Card title="Document Events" icon="file-text" href="#document-events">
+    Notifications for document creation, updates, and deletions.
+  </Card>
+  <Card title="Project Events" icon="folder" href="#project-events">
+    Updates about project settings and configuration changes.
+  </Card>
+</Columns>
+
+### Document Events
+
+| Event Type | Description | Payload Includes |
+|------------|-------------|------------------|
+| `doc.created` | New document created | Document metadata, content summary |
+| `doc.updated` | Document content modified | Changed fields, version info |
+| `doc.deleted` | Document removed | Document ID, deletion timestamp |
+| `doc.published` | Document published | Publication details, audience info |
+
+### Project Events
+
+| Event Type | Description | Payload Includes |
+|------------|-------------|------------------|
+| `project.created` | New project created | Project settings, owner info |
+| `project.updated` | Project settings changed | Modified fields, change history |
+| `project.deleted` | Project removed | Project ID, deletion details |
+
+## Setting Up Webhooks
+
+Follow these steps to configure webhooks for your project.
+
+<Steps>
+  <Step title="Access Webhooks" icon="settings">
+    Navigate to your project settings and select the Webhooks tab.
+  </Step>
+  <Step title="Create Endpoint" icon="plus">
+    Click 'Add Webhook' and provide your endpoint URL.
+  </Step>
+  <Step title="Select Events" icon="check">
+    Choose which events you want to receive notifications for.
+  </Step>
+  <Step title="Test Connection" icon="send">
+    Send a test event to verify your endpoint is working correctly.
+  </Step>
+</Steps>
+
+### Webhook Configuration Options
+
+<Expandable title="Advanced Configuration" default-open="false">
+  **Retry Policy:** Configure how many times Aaron AI should retry failed webhook deliveries.
+  
+  **Timeout Settings:** Set custom timeout values for webhook requests.
+  
+  **Custom Headers:** Add custom HTTP headers to your webhook requests for authentication or routing.
+  
+  **Event Filtering:** Use filters to receive only specific types of events or events from certain users/projects.
+</Expandable>
+
+## Webhook Payload Structure
+
+All webhook payloads follow a consistent JSON structure for easy parsing and processing.
+
+<Tabs>
+  <Tab title="Document Event" icon="file-text">
+    ```json
+    {
+      "event": "doc.updated",
+      "timestamp": "2024-01-15T10:30:00Z",
+      "project": {
+        "id": "proj_123",
+        "name": "API Documentation"
+      },
+      "data": {
+        "id": "doc_456",
+        "title": "Authentication Guide",
+        "changes": ["content", "metadata"],
+        "version": "1.2.0"
+      },
+      "user": {
+        "id": "user_789",
+        "email": "john@example.com"
+      }
+    }
+    ```
+  </Tab>
+  <Tab title="Project Event" icon="folder">
+    ```json
+    {
+      "event": "project.updated",
+      "timestamp": "2024-01-15T10:30:00Z",
+      "project": {
+        "id": "proj_123",
+        "name": "API Documentation"
+      },
+      "data": {
+        "field": "visibility",
+        "oldValue": "private",
+        "newValue": "public"
+      },
+      "user": {
+        "id": "user_789",
+        "email": "john@example.com"
+      }
+    }
+    ```
+  </Tab>
+</Tabs>
+
+## Security and Authentication
+
+Ensure your webhook endpoints are secure and can verify the authenticity of incoming requests.
+
+<Callout kind="alert">
+  Always validate webhook signatures to prevent unauthorized access and ensure data integrity.
+</Callout>
+
+### Signature Verification
+
+Aaron AI signs all webhook payloads using HMAC-SHA256. Include the signature in the `X-Aaron-Signature` header.
+
+<CodeGroup tabs="Node.js,Python,PHP">
+  ```javascript
+const crypto = require('crypto');
+
+function verifySignature(payload, signature, secret) {
+  const expected = crypto
+    .createHmac('sha256', secret)
+    .update(JSON.stringify(payload))
+    .digest('hex');
+  
+  return signature === expected;
+}
+  ```
+  ```python
+import hmac
+import hashlib
+
+def verify_signature(payload, signature, secret):
+    expected = hmac.new(
+        secret.encode(),
+        json.dumps(payload).encode(),
+        hashlib.sha256
+    ).hexdigest()
+    return hmac.compare_digest(signature, expected)
+  ```
+  ```php
+function verifySignature($payload, $signature, $secret) {
+    $expected = hash_hmac('sha256', json_encode($payload), $secret);
+    return hash_equals($signature, $expected);
+}
+  ```
+</CodeGroup>
+
+## Handling Webhook Deliveries
+
+Implement robust handling for webhook deliveries to ensure reliable operation.
+
+<ExpandableGroup>
+  <Expandable title="Retry Logic" default-open="false">
+    **Exponential Backoff:** Implement exponential backoff for failed deliveries.
+    
+    **Idempotency:** Ensure your endpoint can handle duplicate deliveries safely.
+    
+    **Status Codes:** Return appropriate HTTP status codes (200 for success, 500 for server errors).
+  </Expandable>
+  <Expandable title="Error Handling" default-open="false">
+    **Timeout Handling:** Set reasonable timeouts for webhook processing.
+    
+    **Logging:** Log all webhook attempts and responses for debugging.
+    
+    **Alerts:** Set up monitoring and alerts for failed webhook deliveries.
+  </Expandable>
+</ExpandableGroup>
+
+## Common Use Cases
+
+Explore popular ways to leverage webhooks in your documentation workflow.
+
+<Tabs>
+  <Tab title="CI/CD Integration" icon="git-branch">
+    Trigger automated builds and deployments when documentation is updated.
+  </Tab>
+  <Tab title="Team Notifications" icon="bell">
+    Send notifications to Slack, Discord, or email when important changes occur.
+  </Tab>
+  <Tab title="Content Sync" icon="refresh-cw">
+    Automatically sync documentation changes to external systems or databases.
+  </Tab>
+  <Tab title="Audit Logging" icon="file-text">
+    Maintain detailed audit logs of all documentation activities.
+  </Tab>
+</Tabs>
+
+## Webhook Management API
+
+Manage your webhooks programmatically using the Aaron AI API.
+
+<ParamField path="webhookId" param-type="string" required="true">
+  The unique identifier of the webhook to manage.
+</ParamField>
+
+<ParamField body="url" param-type="string" required="true">
+  The HTTPS URL where webhook events should be sent.
+</ParamField>
+
+<ParamField body="events" param-type="array" required="true">
+  Array of event types to subscribe to.
+</ParamField>
+
+<ResponseField name="id" field-type="string" required="true">
+  Unique identifier for the created webhook.
+</ResponseField>
+
+<ResponseField name="secret" field-type="string" required="true">
+  Secret key for verifying webhook signatures.
+</ResponseField>
+
+## Testing Webhooks
+
+Test your webhook integrations before going live.
+
+<Expandable title="Webhook Testing Tools" default-open="false">
+  **Test Endpoints:** Use services like webhook.site or ngrok for testing.
+  
+  **Mock Data:** Generate test payloads to simulate different event types.
+  
+  **Load Testing:** Test your endpoint's performance under high load.
+  
+  **Error Simulation:** Test how your endpoint handles various error conditions.
+</Expandable>
+
+## Best Practices
+
+Follow these guidelines for reliable webhook implementations.
+
+<Callout kind="tip">
+  Process webhook events asynchronously to avoid timeouts and improve system responsiveness.
+</Callout>
+
+### Performance Considerations
+
+- **Async Processing:** Handle webhooks asynchronously to prevent blocking
+- **Queue Management:** Use message queues for high-volume scenarios
+- **Rate Limiting:** Implement rate limiting on your webhook endpoints
+- **Monitoring:** Set up comprehensive monitoring and alerting
+
+### Security Best Practices
+
+- **HTTPS Only:** Only accept webhooks over HTTPS
+- **Signature Verification:** Always verify webhook signatures
+- **IP Whitelisting:** Consider whitelisting Aaron AI's IP addresses
+- **Secret Rotation:** Regularly rotate webhook secrets
+
+## Troubleshooting
+
+Common issues and their solutions.
+
+<ExpandableGroup>
+  <Expandable title="Webhook Not Delivering" default-open="false">
+    **Possible causes:**
+    - Invalid URL or network issues
+    - SSL certificate problems
+    - Firewall blocking requests
+    - Endpoint returning error status codes
+    
+    **Solutions:**
+    - Verify URL accessibility
+    - Check SSL certificate validity
+    - Review firewall and security group settings
+    - Ensure endpoint returns 2xx status codes
+  </Expandable>
+  <Expandable title="Invalid Signatures" default-open="false">
+    **Common issues:**
+    - Incorrect secret key
+    - Payload encoding problems
+    - Timestamp issues
+    
+    **Debugging steps:**
+    - Verify secret key matches
+    - Check payload parsing
+    - Ensure consistent JSON serialization
+  </Expandable>
+  <Expandable title="Duplicate Events" default-open="false">
+    **Causes:**
+    - Network retries
+    - Idempotency key issues
+    - Multiple webhook configurations
+    
+    **Prevention:**
+    - Implement idempotent processing
+    - Use unique event IDs
+    - Configure appropriate retry policies
+  </Expandable>
+</ExpandableGroup>
+
+## Monitoring and Analytics
+
+Track webhook performance and reliability.
+
+<Expandable title="Webhook Analytics" default-open="false">
+  **Delivery Rates:** Monitor successful vs failed deliveries.
+  
+  **Response Times:** Track webhook response times and latencies.
+  
+  **Error Patterns:** Identify common failure modes and patterns.
+  
+  **Usage Trends:** Analyze webhook usage over time.
+</Expandable>
+
+## Next Steps
+
+With webhooks configured, you can now automate many aspects of your documentation workflow. Explore our API reference for detailed webhook management options or check out our integration guides for specific platform examples.

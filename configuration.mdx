@@ -1,0 +1,277 @@
+---
+title: Configuration
+description: Configure Aaron AI settings and customize your documentation environment
+---
+
+## Configuration Overview
+
+Aaron AI offers extensive configuration options to customize your documentation environment according to your team's needs and preferences. From basic project settings to advanced automation rules, you can tailor the platform to fit your workflow.
+
+<Callout kind="tip">
+  Most configuration changes take effect immediately, but some advanced settings may require a project restart or cache clearing.
+</Callout>
+
+## Project Settings
+
+Start by configuring your project's basic information and behavior.
+
+<Steps>
+  <Step title="Access Settings" icon="settings">
+    Navigate to your project dashboard and click on the Settings tab.
+  </Step>
+  <Step title="Update Details" icon="edit">
+    Modify project name, description, and visibility settings.
+  </Step>
+  <Step title="Save Changes" icon="save">
+    Apply your configuration changes to take effect.
+  </Step>
+</Steps>
+
+### Project Visibility
+
+Choose how your documentation is shared:
+
+- **Private**: Only invited team members can access
+- **Team**: All organization members can view and edit
+- **Public**: Anyone with the link can view (read-only)
+
+<Tabs>
+  <Tab title="Private Projects" icon="lock">
+    Ideal for sensitive internal documentation. Requires explicit invitations for access.
+  </Tab>
+  <Tab title="Team Projects" icon="users">
+    Perfect for collaborative documentation within your organization.
+  </Tab>
+  <Tab title="Public Projects" icon="globe">
+    Great for open-source projects or customer-facing documentation.
+  </Tab>
+</Tabs>
+
+## User Management
+
+Configure user roles and permissions for your project.
+
+<Columns cols={2}>
+  <Card title="Roles" icon="user" href="#roles">
+    Define user roles with specific permissions and access levels.
+  </Card>
+  <Card title="Permissions" icon="shield" href="#permissions">
+    Set granular permissions for different actions and resources.
+  </Card>
+</Columns>
+
+### User Roles
+
+Aaron AI supports hierarchical user roles:
+
+| Role       | Description | Permissions |
+|------------|-------------|-------------|
+| Viewer    | Read-only access | View docs, search |
+| Editor    | Content creation | All viewer + edit docs |
+| Admin     | Full control | All editor + manage users/settings |
+| Owner     | Project ownership | All admin + transfer ownership |
+
+## Customization Options
+
+Personalize your documentation experience with various customization settings.
+
+<Expandable title="Theme Configuration" default-open="false">
+  Customize the appearance of your documentation:
+  
+  - **Color scheme**: Choose from predefined themes or create custom colors
+  - **Logo and branding**: Upload custom logos and brand assets
+  - **Typography**: Select fonts and text styling preferences
+  - **Layout options**: Configure sidebar, navigation, and content layout
+</Expandable>
+
+### Custom Domains
+
+Set up custom domains for your documentation sites.
+
+<CodeGroup tabs="CLI,API">
+  ```bash
+aaron domains:add mydocs.example.com --project-id=123
+  ```
+  ```javascript
+const response = await fetch('https://api.aaron.ai/v1/projects/123/domains', {
+  method: 'POST',
+  headers: {
+    'Authorization': `Bearer ${token}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    domain: 'mydocs.example.com',
+    ssl: true
+  })
+});
+  ```
+</CodeGroup>
+
+## Integration Settings
+
+Configure integrations with third-party services.
+
+<ExpandableGroup>
+  <Expandable title="GitHub Integration" default-open="false">
+    Connect your documentation to GitHub repositories for version control and automated publishing.
+    
+    **Configuration steps:**
+    1. Authorize Aaron AI in GitHub
+    2. Select repositories to sync
+    3. Configure branch and file patterns
+    4. Set up automatic publishing triggers
+  </Expandable>
+  <Expandable title="Slack Integration" default-open="false">
+    Receive notifications and updates in Slack channels.
+    
+    **Features:**
+    - Document update notifications
+    - Team mentions and comments
+    - Publishing status updates
+    - Error alerts and monitoring
+  </Expandable>
+  <Expandable title="Webhook Configuration" default-open="false">
+    Set up custom webhooks for advanced automation.
+    
+    **Supported events:**
+    - Document created/updated/deleted
+    - Project settings changed
+    - User permissions modified
+    - Publishing events
+  </Expandable>
+</ExpandableGroup>
+
+## API Configuration
+
+Configure API access and rate limiting for your project.
+
+<Callout kind="info">
+  API configuration affects all programmatic access to your project. Make sure to test changes in a development environment first.
+</Callout>
+
+### Rate Limiting
+
+Set custom rate limits based on your usage patterns:
+
+- **Requests per minute**: Control API call frequency
+- **Concurrent connections**: Limit simultaneous requests
+- **Burst limits**: Allow temporary spikes in traffic
+
+<CodeGroup tabs="JSON,YAML">
+  ```json
+{
+  "rateLimit": {
+    "requestsPerMinute": 1000,
+    "burstLimit": 100,
+    "concurrentConnections": 10
+  }
+}
+  ```
+  ```yaml
+rateLimit:
+  requestsPerMinute: 1000
+  burstLimit: 100
+  concurrentConnections: 10
+  ```
+</CodeGroup>
+
+## Backup and Recovery
+
+Configure automatic backups and recovery options.
+
+<Expandable title="Backup Settings" default-open="false">
+  **Backup frequency options:**
+  - Hourly: For critical documentation
+  - Daily: Standard backup schedule
+  - Weekly: For less frequently updated content
+  - Manual: On-demand backups
+  
+  **Backup retention:**
+  - Keep last 7 daily backups
+  - Keep last 4 weekly backups
+  - Keep last 12 monthly backups
+</Expandable>
+
+## Security Settings
+
+Implement security measures to protect your documentation.
+
+### Access Controls
+
+- **IP whitelisting**: Restrict access to specific IP ranges
+- **Two-factor authentication**: Require 2FA for all users
+- **Session management**: Configure session timeout and security
+
+### Audit Logging
+
+Enable comprehensive audit logging:
+
+- **User actions**: Track all user activities
+- **API calls**: Log all API requests and responses
+- **Configuration changes**: Monitor settings modifications
+- **Security events**: Alert on suspicious activities
+
+## Performance Optimization
+
+Fine-tune your documentation site for optimal performance.
+
+<Columns cols={3}>
+  <Card title="Caching" icon="zap" href="#caching">
+    Configure caching strategies for faster load times.
+  </Card>
+  <Card title="CDN" icon="globe" href="#cdn">
+    Set up content delivery networks for global distribution.
+  </Card>
+  <Card title="Compression" icon="archive" href="#compression">
+    Enable compression for reduced bandwidth usage.
+  </Card>
+</Columns>
+
+### Advanced Settings
+
+For power users, access advanced configuration options:
+
+- **Custom middleware**: Add custom processing logic
+- **Database tuning**: Optimize database performance
+- **Monitoring**: Set up advanced monitoring and alerting
+
+## Troubleshooting Configuration Issues
+
+<ExpandableGroup>
+  <Expandable title="Configuration Not Applying" default-open="false">
+    If your configuration changes aren't taking effect:
+    
+    1. Check for syntax errors in configuration files
+    2. Clear browser cache and cookies
+    3. Restart the application if necessary
+    4. Verify user permissions for configuration changes
+  </Expandable>
+  <Expandable title="Integration Failures" default-open="false">
+    When integrations aren't working:
+    
+    1. Verify API keys and credentials
+    2. Check network connectivity
+    3. Review integration logs for error messages
+    4. Ensure correct webhook URLs and event configurations
+  </Expandable>
+</ExpandableGroup>
+
+## Configuration API
+
+Manage configuration programmatically using our REST API.
+
+<ParamField path="projectId" param-type="string" required="true">
+  The unique identifier of the project to configure.
+</ParamField>
+
+<ParamField body="settings" param-type="object" required="true">
+  Configuration object containing the settings to update.
+</ParamField>
+
+<ResponseField name="success" field-type="boolean" required="true">
+  Indicates whether the configuration update was successful.
+</ResponseField>
+
+## Next Steps
+
+With your configuration complete, explore other features of Aaron AI or dive into creating and managing your documentation content.

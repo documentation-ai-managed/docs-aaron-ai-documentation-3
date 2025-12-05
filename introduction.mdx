@@ -1,0 +1,136 @@
+---
+title: Introduction
+description: Overview of Aaron AI and its core capabilities for documentation management
+---
+
+## Welcome to Aaron AI
+
+Aaron AI provides a comprehensive documentation platform designed to help teams organize, manage, and publish their project documentation efficiently. Whether you're building APIs, creating user guides, or maintaining technical documentation, Aaron AI offers the tools you need to streamline your documentation workflow.
+
+<Columns cols={3}>
+  <Card title="Easy Setup" icon="zap" href="#getting-started">
+    Get started in minutes with our intuitive interface and automated tools.
+  </Card>
+  <Card title="API Integration" icon="code" href="#api-reference">
+    Seamlessly integrate with your existing systems through our robust API.
+  </Card>
+  <Card title="Team Collaboration" icon="users" href="#collaboration">
+    Work together with your team in real-time with advanced sharing features.
+  </Card>
+</Columns>
+
+## Key Features
+
+Aaron AI stands out with its powerful features that make documentation management simple and effective:
+
+### Smart Organization
+
+Use our intelligent categorization system to automatically organize your documents. With AI-powered tagging and search capabilities, finding the right information is always just a few clicks away.
+
+### Real-time Collaboration
+
+Multiple team members can work on the same document simultaneously, with changes synced in real-time. Track revisions, leave comments, and maintain version history effortlessly.
+
+### Customizable Workflows
+
+Tailor your documentation process to fit your team's needs. Create custom templates, approval workflows, and integration points with your existing tools.
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+    Create your account and verify your email to get started.
+  </Step>
+  <Step title="Create Project" icon="folder-plus">
+    Set up your first documentation project and invite team members.
+  </Step>
+  <Step title="Import Content" icon="upload">
+    Import existing documentation or start creating new content.
+  </Step>
+  <Step title="Publish" icon="send">
+    Publish your documentation and share it with your audience.
+  </Step>
+</Steps>
+
+## Getting Started
+
+Ready to transform your documentation process? Here's how to begin:
+
+<CodeGroup tabs="CLI,API">
+  ```bash
+npm install -g aaron-ai-cli
+aaron login
+  ```
+  ```javascript
+import { AaronAI } from 'aaron-ai-sdk';
+
+const client = new AaronAI({ apiKey: 'your-api-key' });
+const project = await client.projects.create({
+  name: 'My Documentation',
+  description: 'Project documentation for my team'
+});
+  ```
+</CodeGroup>
+
+<Tabs>
+  <Tab title="Web Interface" icon="globe">
+    Access Aaron AI through our web dashboard at https://app.aaron.ai. Create projects, manage documents, and collaborate with your team from any device.
+  </Tab>
+  <Tab title="CLI Tool" icon="terminal">
+    Use our command-line interface for advanced automation and integration with your development workflows.
+  </Tab>
+  <Tab title="API" icon="code">
+    Integrate Aaron AI directly into your applications using our REST API for full programmatic control.
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Pro tip: Start with our quick start guide to familiarize yourself with the platform before diving into advanced features.
+</Callout>
+
+## Use Cases
+
+Aaron AI serves a variety of documentation needs across different industries:
+
+### Developer Documentation
+
+Create comprehensive API documentation, SDK guides, and integration tutorials that developers can easily navigate and understand.
+
+### Product Documentation
+
+Maintain user manuals, feature guides, and troubleshooting resources that keep your customers informed and supported.
+
+### Internal Knowledge Bases
+
+Build searchable knowledge repositories for your team, containing procedures, best practices, and institutional knowledge.
+
+<Expandable title="Advanced Integration Options" default-open="false">
+  Aaron AI supports advanced integrations with popular development tools:
+  - GitHub for version control and CI/CD pipelines
+  - Slack for team notifications and updates
+  - Jira for tracking documentation tasks
+  - Webhooks for custom automation workflows
+</Expandable>
+
+## Support and Resources
+
+We're here to help you succeed with Aaron AI:
+
+- **Documentation**: Comprehensive guides and tutorials
+- **Community**: Join our user community for tips and best practices
+- **Support**: Contact our team for personalized assistance
+
+<ExpandableGroup>
+  <Expandable title="Frequently Asked Questions" default-open="false">
+    ### How secure is my data?
+    Aaron AI uses enterprise-grade security measures including encryption at rest and in transit, regular security audits, and compliance with industry standards.
+  </Expandable>
+  <Expandable title="Can I export my documentation?" default-open="false">
+    Yes, you can export your documentation in multiple formats including PDF, HTML, and Markdown for backup or offline use.
+  </Expandable>
+  <Expandable title="What pricing plans are available?" default-open="false">
+    We offer flexible pricing plans starting from our free tier for small teams, up to enterprise plans with advanced features and support.
+  </Expandable>
+</ExpandableGroup>
+
+## Next Steps
+
+Now that you have an overview of Aaron AI, explore our documentation to learn more about specific features and capabilities. Whether you're a developer integrating our API or a documentation manager setting up your team's workflow, we have the resources to help you succeed.

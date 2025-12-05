@@ -1,0 +1,103 @@
+openapi: '3.0.0'
+info:
+  version: 1.0.0
+  title: Aaron AI API
+  license:
+    name: MIT
+servers:
+  - url: https://api.aaron.ai/v1
+paths:
+  /docs:
+    get:
+      summary: Retrieve a list of all documentation projects accessible to the authenticated user. This endpoint supports pagination and filtering by project status, creation date, and ownership. It returns detailed project metadata including titles, descriptions, and access permissions for each documentation set.
+      operationId: listDocs
+      parameters:
+        - name: limit
+          in: query
+          description: The maximum number of projects to return in a single response, with a maximum allowed value of 100 items per page
+          required: false
+          schema:
+            type: integer
+            format: int32
+      responses:
+        200:
+          description: A paginated array of documentation projects with complete metadata and access information
+          headers:
+            x-next:
+              description: A link to the next page of results when additional projects exist beyond the current page
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Docs'
+        default:
+          description: An unexpected error occurred while processing the request, such as authentication failures or internal server issues
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      summary: Create a new documentation project with specified configuration settings. This endpoint allows users to initialize a new documentation space with custom metadata, access controls, and initial content structure. The project will be created with default settings unless overridden by the provided parameters.
+      operationId: createDocs
+      responses:
+        201:
+          description: The documentation project was successfully created and is ready for content addition
+        default:
+          description: An unexpected error occurred while processing the request, such as authentication failures or internal server issues
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /docs/{docId}:
+    get:
+      summary: Fetch detailed information about a specific documentation project identified by its unique identifier. This endpoint provides comprehensive project metadata including content structure, user permissions, recent activity, and configuration settings for the requested documentation set.
+      operationId: showDocById
+      parameters:
+        - name: docId
+          in: path
+          required: true
+          description: The unique identifier of the documentation project to retrieve, typically a UUID or auto-generated string
+          schema:
+            type: string
+      responses:
+        200:
+          description: Complete documentation project details including metadata, content overview, and access permissions
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Docs'
+        default:
+          description: An unexpected error occurred while processing the request, such as authentication failures or internal server issues
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  schemas:
+    Doc:
+      required:
+        - id
+        - name
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+        tag:
+          type: string
+    Docs:
+      type: array
+      items:
+        $ref: '#/components/schemas/Doc'
+    Error:
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: integer
+          format: int32
+        message:
+          type: string
